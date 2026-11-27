@@ -1,0 +1,29 @@
+{
+  "name": "glucopal",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client",
+    "ml"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "demo": "npm run build -w client && concurrently -k -n api,web -c cyan,green \"npm start -w server\" \"npm run preview -w client\"",
+    "test": "npm test -w ml -w server -w client",
+    "seed": "npm run seed -w server",
+    "data": "node ml/scripts/download-data.js",
+    "pretrain": "node ml/scripts/pretrain.js",
+    "setup": "npm run data && npm run vision-assets && npm run pretrain && npm run seed",
+    "vision-assets": "node client/scripts/vision-assets.js",
+    "pill-check": "node ml/scripts/pill-check.js",
+    "android": "npm run android:sync -w client && npm run android:apk -w client",
+    "android:open": "npm run android:open -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

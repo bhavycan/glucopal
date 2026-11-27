@@ -1,0 +1,13 @@
+node_modules/
+dist/
+/data/
+/server/data/
+.superpowers/
+*.db
+/client/public/models/
+/client/public/tesseract/
+
+# stray OCR language file from a test run
+eng.traineddata
+# local scratch from the Android build
+client/android/.gradle/

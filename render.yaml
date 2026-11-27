@@ -1,0 +1,23 @@
+# Render Blueprint: one web service hosts the GlucoPal API and the built web app.
+# Render → New → Blueprint → pick this repository. See README "Deploy on Render".
+services:
+  - type: web
+    name: glucopal
+    runtime: node
+    plan: free
+    region: singapore
+    # Downloads the datasets and vision AI files, trains the models (~8 min), builds the web app.
+    buildCommand: npm ci && npm run data && npm run vision-assets && npm run pretrain && npm run build -w client
+    # Fresh demo users on every start (the free plan's disk is wiped on restart), then the server.
+    startCommand: npm run seed && npm start -w server
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SERVE_WEB
+        value: "1"
+      - key: SEED_TZ
+        value: Asia/Kolkata
+      - key: JWT_SECRET
+        generateValue: true

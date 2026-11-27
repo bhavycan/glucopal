@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<MedicosConsultants>
+	<ImageExport>
+		<Image>
+			<NDC9>000876060</NDC9>
+			<NDC11>00087606005</NDC11>
+			<Part>1</Part>
+			<Parts>1</Parts>
+			<MedicosConsultantsID>30C613C9</MedicosConsultantsID>
+			<LabeledBy>B-M SQUIBB CO.</LabeledBy>
+			<GenericName>METFORMIN</GenericName>
+			<ProprietaryName>GLUCOPHAGE 500 MG</ProprietaryName>
+			<File>
+				<Name>!!XUD84WEVV5WVC6O1OD9DS0!DBV6X.JPG</Name>
+				<Type>JPG</Type>
+				<Size>518109</Size>
+				<Sha1>4719a36dc5e2fc401ee774b6eafbf5c4f8a3bdd8</Sha1>
+			</File>
+			<Layout>MC_CHALLENGE_V1.0</Layout>
+			<Imprint>BMS;6060;500</Imprint>
+			<ImprintType>DEBOSSED</ImprintType>
+			<Color>WHITE</Color>
+			<Shape>ROUND</Shape>
+			<Score>1</Score>
+			<Symbol>FALSE</Symbol>
+			<Size>11</Size>
+			<AcquisitionDate>Wednesday, April 27th 2011</AcquisitionDate>
+			<Attribution>Medicos Consultants LLC.</Attribution>
+		</Image>
+		<Image>
+			<NDC9>005913775</NDC9>
+			<NDC11>00591377519</NDC11>
+			<Part>1</Part>
+			<Parts>1</Parts>
+			<MedicosConsultantsID>80A91F20</MedicosConsultantsID>
+			<LabeledBy>WATSON LABS</LabeledBy>
+			<GenericName>ATORVASTATIN</GenericName>
+			<ProprietaryName>ATORVASTATIN 20MG TAB</ProprietaryName>
+			<File>
+				<Name>!!Y!J4LFX874X-ZO_STDLPI4VVL48I.JPG</Name>
+				<Type>JPG</Type>
+				<Size>139811</Size>
+				<Sha1>8d417c690e71ef6fe6a9b58c6254763e66d2d484</Sha1>
+			</File>
+			<Layout>MC_SPL_SPLIMAGE_V3.0</Layout>
+			<Imprint>PD;156;20</Imprint>
+			<ImprintType>DEBOSSED</ImprintType>
+			<Color>WHITE</Color>
+			<Shape>OVAL</Shape>
+			<Score>1</Score>
+			<Symbol>FALSE</Symbol>
+			<Size>12</Size>
+			<AcquisitionDate>Monday, January 16th 2012</AcquisitionDate>
+			<Attribution>Medicos Consultants LLC.</Attribution>
+		</Image>
+		<Image>
+			<NDC9>000876060</NDC9>
+			<NDC11>00087606005</NDC11>
+			<Part>1</Part>
+			<Parts>1</Parts>
+			<LabeledBy>B-M SQUIBB CO.</LabeledBy>
+			<GenericName>METFORMIN</GenericName>
+			<ProprietaryName>GLUCOPHAGE 500 MG</ProprietaryName>
+			<File>
+				<Name>!2JLF914R_IW7J85G-LBS0CE5L!MA-.JPG</Name>
+				<Type>JPG</Type>
+				<Size>3123378</Size>
+				<Sha1>a8b3a0db6896ea2215d4c635986050795ed984e1</Sha1>
+			</File>
+			<Class>C3PI_Test</Class>
+			<Camera>Kodak M590 Easyshare (14 megapixel)</Camera>
+			<Illumination>L6 on lighting rig; 48&quot;&quot; cool white 4100K</Illumination>
+			<Background>surgical scrubs, Pink (Shock Trauma)</Background>
+			<RatingImprint>Partial</RatingImprint>
+			<RatingShape>Clear</RatingShape>
+			<RatingColor>Accurate</RatingColor>
+			<RatingShadow>Soft</RatingShadow>
+			<RatingBackground>Noisy</RatingBackground>
+			<Imprint>BMS;6060;500</Imprint>
+			<ImprintType>DEBOSSED</ImprintType>
+			<Color>WHITE</Color>
+			<Shape>ROUND</Shape>
+			<Score>1</Score>
+			<Symbol>FALSE</Symbol>
+			<Size>11</Size>
+			<AcquisitionDate>Wednesday, April 27th 2011</AcquisitionDate>
+			<Attribution>Medicos Consultants LLC.</Attribution>
+		</Image>
+		<Image>
+			<NDC9>000876060</NDC9>
+			<NDC11>00087606005</NDC11>
+			<Part>1</Part>
+			<Parts>1</Parts>
+			<LabeledBy>B-M SQUIBB CO.</LabeledBy>
+			<GenericName>METFORMIN</GenericName>
+			<ProprietaryName>GLUCOPHAGE 500 MG</ProprietaryName>
+			<File>
+				<Name>!PKA_KVPZO7VZLVEE1DYE!2KF4-ME1.JPG</Name>
+				<Type>JPG</Type>
+				<Size>1189961</Size>
+				<Sha1>1aeb3194571a3fb67042f7cd5f456fbab99fbae6</Sha1>
+			</File>
+			<Class>C3PI_Test</Class>
+			<Camera>Vivitar ViviCam 5022 (5.1 megapixel)</Camera>
+			<Illumination>L6 on lighting rig; 48&quot;&quot; cool white 4100K</Illumination>
+			<Background>surgical scrubs, Pink (Shock Trauma)</Background>
+			<RatingImprint>Partial</RatingImprint>
+			<RatingShape>Clear</RatingShape>
+			<RatingColor>Accurate</RatingColor>
+			<RatingShadow>Soft</RatingShadow>
+			<RatingBackground>Noisy</RatingBackground>
+			<Imprint>BMS;6060;500</Imprint>
+			<ImprintType>DEBOSSED</ImprintType>
+			<Color>WHITE</Color>
+			<Shape>ROUND</Shape>
+			<Score>1</Score>
+			<Symbol>FALSE</Symbol>
+			<Size>11</Size>
+			<AcquisitionDate>Wednesday, April 27th 2011</AcquisitionDate>
+			<Attribution>Medicos Consultants LLC.</Attribution>
+		</Image>
+		<Image>
+			<NDC9>005913775</NDC9>
+			<NDC11>00591377519</NDC11>
+			<Part>1</Part>
+			<Parts>1</Parts>
+			<LabeledBy>WATSON LABS</LabeledBy>
+			<GenericName>ATORVASTATIN</GenericName>
+			<ProprietaryName>ATORVASTATIN 20MG TAB</ProprietaryName>
+			<File>
+				<Name>!QMHU14QJ37B!DXDZ4ZNT19KO7X63Y.JPG</Name>
+				<Type>JPG</Type>
+				<Size>1075432</Size>
+				<Sha1>3dd4c888c1d1e7d03e9dcdbaf480ae19cd7d1e3e</Sha1>
+			</File>
+			<Class>C3PI_Test</Class>
+			<Camera>Apple iPhone 3GS</Camera>
+			<Illumination>L4 on lighting rig; 48&quot; cool white 6500K</Illumination>
+			<Background>WhiBal Gray Card</Background>
+			<RatingImprint>Partial</RatingImprint>
+			<RatingShape>Clear</RatingShape>
+			<RatingColor>Somewhat</RatingColor>
+			<RatingShadow>Soft</RatingShadow>
+			<RatingBackground>Clean</RatingBackground>
+			<Imprint>PD;156;20</Imprint>
+			<ImprintType>DEBOSSED</ImprintType>
+			<Color>WHITE</Color>
+			<Shape>OVAL</Shape>
+			<Score>1</Score>
+			<Symbol>FALSE</Symbol>
+			<Size>12</Size>
+			<AcquisitionDate>Monday, January 16th 2012</AcquisitionDate>
+			<Attribution>Medicos Consultants LLC.</Attribution>
+		</Image>
+		<Image>
+			<NDC9>167290175</NDC9>
+			<NDC11>16729017501</NDC11>
+			<Part>1</Part>
+			<Parts>1</Parts>
+			<MedicosConsultantsID>41201180</MedicosConsultantsID>
+			<LabeledBy>ACCORD HEALTHCARE, INC.</LabeledBy>
+			<GenericName>AMITRIPTYLINE HYDROCHLORIDE</GenericName>
+			<ProprietaryName>AMITRIPTYLINE HYDROCHLORIDE Tablets USP</ProprietaryName>
+			<File>
+				<Name>!!2EUB7OCQ!7YH1VQ8JC!I5AGM_XHD.CR2</Name>
+				<Type>CR2</Type>
+				<Size>23267356</Size>
+				<Sha1>08615206c631fd1ac894d45bc4ea10c39e7076ff</Sha1>
+			</File>
+			<Class>C3PI_Reference</Class>
+			<Imprint>I5</Imprint>
+			<ImprintType>DEBOSSED</ImprintType>
+			<Color>BROWN</Color>
+			<Shape>ROUND</Shape>
+			<Score>1</Score>
+			<Symbol>FALSE</Symbol>
+			<Size>11</Size>
+			<AcquisitionDate>Thursday, March 26th 2015</AcquisitionDate>
+			<Attribution>Medicos Consultants LLC.</Attribution>
+		</Image>
+	</ImageExport>
+</MedicosConsultants>
