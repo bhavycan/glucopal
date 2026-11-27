@@ -45,7 +45,10 @@ offers "Choose photos" instead, which opens the phone's camera or gallery.
 ## Android app
 
 The same app is packaged for Android with [Capacitor](https://capacitorjs.com) (project in `client/android/`).
-The phone app talks to the GlucoPal server running on your laptop, so both must be on the same Wi-Fi.
+By default the app talks to the GlucoPal server on Render (`https://glucopal.onrender.com`, set in
+`client/.env.android`), so it works anywhere with internet. To use the server on your laptop instead, change
+**Server address** on the login screen (steps below); on a free Render plan the first request after a quiet
+spell can take about a minute while the server wakes up.
 
 ```bash
 npm run android        # builds the web app, copies it into the Android project, builds the APK
@@ -61,7 +64,8 @@ Building needs **JDK 21** and the **Android SDK**; installing Android Studio giv
    `http://192.168.1.10:4000` as **Server address**, tap **Test connection**, then log in.
    On the Android emulator the laptop is `http://10.0.2.2:4000`.
 
-To build the address into the app instead, set it when syncing: `VITE_API_BASE=http://192.168.1.10:4000 npm run android`.
+To build a different address into the app, edit `VITE_API_BASE` in `client/.env.android` and run `npm run android` again.
+The Android build goes to `client/dist-android/`, so the web build in `client/dist/` keeps using its own server.
 In the app, reminders are phone notifications scheduled for the next two days of doses (refreshed whenever Today opens),
 and the camera features work as on the web. If Windows Firewall asks, allow Node.js on private networks so the phone
 can reach port 4000.

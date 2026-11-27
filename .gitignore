@@ -11,3 +11,4 @@ dist/
 eng.traineddata
 # local scratch from the Android build
 client/android/.gradle/
+dist-android/

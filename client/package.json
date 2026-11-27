@@ -7,7 +7,7 @@
     "build": "vite build",
     "preview": "vite preview --host",
     "test": "vitest run",
-    "android:sync": "vite build && cap sync android",
+    "android:sync": "vite build --mode android --outDir dist-android && cap sync android",
     "android:open": "cap open android",
     "android:apk": "node scripts/android-apk.js"
   },
