@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { api } from '../api.js';
+import ExplainPanel from './ExplainPanel.jsx';
 
 const LABEL = { low: 'Risk of a low', normal: 'Looking steady', high: 'Risk of a high' };
 const BARS = [['low', 'Low'], ['normal', 'In range'], ['high', 'High']];
 const pct = (p) => `${Math.round(p * 100)}%`;
 
 /** The glucose outlook for the next few hours, from the AI model or a safety rule. */
-export default function GlucoseRiskCard({ glucose }) {
+export default function GlucoseRiskCard({ glucose, startOpen = false }) {
+  const [why, setWhy] = useState(startOpen);
   if (!glucose) return null;
   const { label, source, probs, reasons = [], horizonHours = 6 } = glucose;
   return (
@@ -32,6 +34,10 @@ export default function GlucoseRiskCard({ glucose }) {
       {reasons.length > 0 && (
         <ul className="reasons small">{reasons.map((r) => <li key={r}>{r}</li>)}</ul>
       )}
+      <button type="button" className="link-btn why-btn" aria-expanded={why} onClick={() => setWhy((w) => !w)}>
+        {why ? 'Hide explanation' : '🔍 Why? Explain this prediction'}
+      </button>
+      {why && <ExplainPanel />}
     </div>
   );
 }

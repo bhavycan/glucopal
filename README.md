@@ -33,6 +33,37 @@ For development with hot reload use `npm run dev` (http://localhost:5173). Push 
 need the service worker, which only exists in the built app, so test reminders with `npm run demo`.
 In dev mode the in-app "time for your dose" banner still works.
 
+## New AI features
+
+- **Digital twin + AI coach** (Today → AI tools → Digital twin, `/twin`): a physiology simulation of your glucose for
+  the next 6 hours, started from your last reading and your real dose history, and calibrated to your own readings by
+  least squares. Try a meal, a walk, mealtime insulin or skipping your next dose and see the curve change. The glucose
+  neural network gives its second opinion on the same scenario, and the **AI coach** searches small changes
+  (counterfactuals: walk, swap the meal, take the dose) and ranks them by how much they help.
+- **Explainable AI** (Today → "Why? Explain this prediction"): occlusion attribution, a model-agnostic cousin of SHAP.
+  Each input is swapped for the training average and the network re-run, so you can see what pushed the glucose
+  outlook and the missed-dose risk up or down.
+- **Snap a meal** (`/meal`): MobileNet's ImageNet classifier recognises the food in the browser (no photo leaves the
+  phone), maps it to typical carbs and sends them to the digital twin.
+- **Ask GlucoPal** (the ✨ button on every screen): type or talk (browser speech recognition, replies read aloud). A
+  multinomial Naive Bayes intent model (11 intents, trained on an augmented corpus with typos and fillers; ~95 %
+  held-out accuracy) plus entity extraction (glucose numbers and units, reading context, food and carbs, exercise
+  minutes, misspelt medicine names matched by Levenshtein distance) logs readings, marks doses, forecasts, explains,
+  and opens the right screen.
+- **Doctor report** (`/report`, printable to PDF): the international consensus metrics (time in range, below and above
+  range, CV), GMI (estimated HbA1c), an ambulatory glucose profile (percentile bands per hour), daily trend, per-medicine
+  adherence, anomaly detection with a robust z-score (median and MAD), and an AI-written summary.
+- **AI Lab** now opens with a map of all 14 AI techniques and shows the NLP model's accuracy and confusion matrix.
+
+New API endpoints: `POST /api/ai/twin`, `GET /api/ai/explain`, `GET /api/ai/report?days=7|14|30|90`,
+`POST /api/assistant`.
+
+## The ad film
+
+[GlucoPal-AI-film.mp4](https://github.com/bhavycan/glucopal/releases/download/v1.1/GlucoPal-AI-film.mp4) (download it from the v1.1 release; at 244 MB it is too big for the repo): a 2 min 19 s papercraft explainer (1920x1080, voice-over, music) of every AI idea
+in the app, for presentations. Sources: `docs/video/film/` (the 3D paper world, built with the papercraft kit),
+`docs/video/narration/` (script and voice), `docs/video/overlays/` (titles) and `docs/video/assemble.py` (the final mix).
+
 ## Camera features
 
 - **Teach your pills:** Medicines → "Teach pill photos" on a tablet or capsule, then take about 15 photos of one pill.

@@ -9,7 +9,22 @@ import { resolveOutcomes } from './outcomes.js';
 import { retrainUser } from './retrain.js';
 import { requireAuth } from '../auth/middleware.js';
 import { predictForUser } from './service.js';
-import { getTfBackendName, labelledDays, habitProfiles, PERSONAL_MIN_DAYS } from '@glucopal/ml';
+import { getTfBackendName, labelledDays, habitProfiles, PERSONAL_MIN_DAYS, evaluateIntentModel } from '@glucopal/ml';
+import { runTwin, explainForUser } from './twin.js';
+import { buildReport, REPORT_DAYS } from './report.js';
+
+let nlpReport = null;
+/** The intent classifier's held-out evaluation, computed once (it takes a few milliseconds). */
+export function nlpLabReport() {
+  if (!nlpReport) nlpReport = evaluateIntentModel();
+  return nlpReport;
+}
+
+const num = (max) => z.coerce.number().min(0).max(max).optional();
+const twinSchema = z.object({
+  carbs: num(250), mealInMin: num(360), exerciseMinutes: num(120), exerciseInMin: num(360),
+  rapidUnits: num(30), rapidInMin: num(360), skipNextDose: z.boolean().optional(),
+}).default({});
 
 export function aiRoutes() {
   const r = Router();
@@ -49,7 +64,32 @@ export function aiRoutes() {
       backend: general?.backend || getTfBackendName(),
       pillCheck: registry.pillCheck?.() ?? null,
       habits: habitProfiles(history),
+      nlp: nlpLabReport(),
     });
+  });
+
+  // Explainable AI: why the models said what they said today.
+  r.get('/ai/explain', async (req, res, next) => {
+    try {
+      res.json(await explainForUser(req.app.locals.db, req.app.locals.registry, req.user.id));
+    } catch (e) {
+      next(e);
+    }
+  });
+
+  // Digital twin: simulate the next hours under a scenario, with the model's view and suggestions.
+  r.post('/ai/twin', async (req, res, next) => {
+    try {
+      const scenario = parse(twinSchema, req.body ?? {});
+      res.json(await runTwin(req.app.locals.db, req.app.locals.registry, req.user.id, scenario));
+    } catch (e) {
+      next(e);
+    }
+  });
+
+  r.get('/ai/report', (req, res) => {
+    const { days } = parse(z.object({ days: z.coerce.number().refine((d) => REPORT_DAYS.includes(d), 'Choose 7, 14, 30 or 90 days').default(30) }), req.query);
+    res.json(buildReport(req.app.locals.db, req.app.locals.registry, req.user, days));
   });
 
   r.post('/ai/retrain', async (req, res, next) => {

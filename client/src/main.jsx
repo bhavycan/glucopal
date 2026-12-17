@@ -10,6 +10,9 @@ import Checkin from './pages/Checkin.jsx';
 import History from './pages/History.jsx';
 import AiLab from './pages/AiLab.jsx';
 import ScanPill from './pages/ScanPill.jsx';
+import DigitalTwin from './pages/DigitalTwin.jsx';
+import MealSnap from './pages/MealSnap.jsx';
+import DoctorReport from './pages/DoctorReport.jsx';
 import './theme.css';
 
 import { isNative } from './device/platform.js';
@@ -29,7 +32,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <App pages={{ today: <Today />, meds: <Meds />, checkin: <Checkin />, history: <History />, aiLab: <AiLab />, scan: <ScanPill /> }} />
+        <App pages={{ today: <Today />, meds: <Meds />, checkin: <Checkin />, history: <History />, aiLab: <AiLab />, scan: <ScanPill />, twin: <DigitalTwin />, meal: <MealSnap />, report: <DoctorReport /> }} />
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,

@@ -9,6 +9,7 @@ import { glucoseRoutes } from './glucose/routes.js';
 import { reminderRoutes } from './reminders/routes.js';
 import { aiRoutes } from './ai/routes.js';
 import { pillRoutes } from './pills/routes.js';
+import { assistantRoutes } from './assistant/routes.js';
 import { cors } from './cors.js';
 import { ModelRegistry } from './ai/models.js';
 
@@ -35,6 +36,7 @@ export function createApp({ db, push, registry, staticDir } = {}) {
   app.use('/api', glucoseRoutes());
   app.use('/api', aiRoutes());
   app.use('/api', pillRoutes());
+  app.use('/api', assistantRoutes());
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 

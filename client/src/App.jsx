@@ -23,6 +23,9 @@ export default function App({ pages = {} }) {
         <Route path="/history" element={page('history', 'History')} />
         <Route path="/ai-lab" element={page('aiLab', 'AI Lab')} />
         <Route path="/scan" element={page('scan', 'Scan pill')} />
+        <Route path="/twin" element={page('twin', 'Digital twin')} />
+        <Route path="/meal" element={page('meal', 'Snap your meal')} />
+        <Route path="/report" element={page('report', 'Doctor report')} />
       </Route>
       <Route path="*" element={<Navigate to="/today" replace />} />
     </Routes>

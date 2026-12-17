@@ -10,6 +10,7 @@ import CompareBars from '../components/lab/CompareBars.jsx';
 import ImportanceBars from '../components/lab/ImportanceBars.jsx';
 import HabitSection from '../components/lab/HabitSection.jsx';
 import { PillSection, OcrSection } from '../components/lab/PillSection.jsx';
+import { AiMap, NlpSection, NewToolsSection } from '../components/lab/NewAiSections.jsx';
 
 const pct = (v) => `${Math.round(v * 100)}%`;
 const NAMES = { logistic: 'Logistic regression', mlp: 'Neural network (MLP)', dense: 'Dense network', lstm: 'LSTM (sequence)' };
@@ -165,6 +166,7 @@ export default function AiLab() {
       <p className="page-sub">How GlucoPal's models were trained, how well they do, and how they adapt to you.{lab && <> Running on {lab.backend}.</>}</p>
       {error && <div className="alert" role="alert">{error.message}</div>}
       {!lab && !error && <div className="card empty">Loading…</div>}
+      {lab && <AiMap />}
       {lab && !g && (
         <div className="card empty">No models trained yet. Run <code>npm run pretrain</code> to train the models, then reload this page.</div>
       )}
@@ -187,6 +189,8 @@ export default function AiLab() {
           <HabitSection habits={lab.habits} />
           <PillSection pillCheck={lab.pillCheck} />
           <OcrSection />
+          <NlpSection nlp={lab.nlp} />
+          <NewToolsSection />
         </>
       )}
       {g && <Retrain onDone={load} />}

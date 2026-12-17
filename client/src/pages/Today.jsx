@@ -10,14 +10,15 @@ import DueBanner from '../components/DueBanner.jsx';
 import MicroQuestion from '../components/MicroQuestion.jsx';
 import InsightCards, { ColdStartBanner } from '../components/InsightCards.jsx';
 import GlucoseRiskCard, { PredictionFeedback } from '../components/GlucoseRiskCard.jsx';
+import { REFRESH_EVENT } from '../components/Assistant.jsx';
 
 /** What the AI expects today: cold-start note, glucose outlook, feedback on a past warning, insights. */
-export function InsightSlot({ prediction, insights }) {
+export function InsightSlot({ prediction, insights, whyOpen = false }) {
   if (!prediction) return null;
   return (
     <>
       {prediction.coldStart && <ColdStartBanner daysOfData={prediction.daysOfData} modelMissing={prediction.modelMissing} />}
-      {prediction.glucose ? <GlucoseRiskCard glucose={prediction.glucose} /> : (
+      {prediction.glucose ? <GlucoseRiskCard glucose={prediction.glucose} startOpen={whyOpen} /> : (
         <div className="card soft row">
           <div className="grow small"><strong>Log a glucose reading</strong> to see your 6-hour outlook.</div>
           <Link className="btn small ghost" to="/checkin">Add reading</Link>
@@ -26,6 +27,32 @@ export function InsightSlot({ prediction, insights }) {
       <PredictionFeedback key={prediction.toRate?.predictionId} toRate={prediction.toRate} />
       <InsightCards insights={insights} />
     </>
+  );
+}
+
+const TOOLS = [
+  ['/twin', '🧬', 'Digital twin', 'Simulate your next 6 h'],
+  ['/meal', '📷', 'Snap a meal', 'AI counts the carbs'],
+  ['/report', '📋', 'Doctor report', 'TIR, HbA1c, AGP'],
+];
+
+/** Shortcuts to the AI tools, plus the assistant. */
+export function AiTools() {
+  return (
+    <div className="ai-tools">
+      {TOOLS.map(([to, icon, title, sub]) => (
+        <Link key={to} to={to} className="ai-tool">
+          <span className="ai-tool-icon" aria-hidden="true">{icon}</span>
+          <strong>{title}</strong>
+          <span className="small muted">{sub}</span>
+        </Link>
+      ))}
+      <button type="button" className="ai-tool" onClick={() => window.dispatchEvent(new Event('glucopal:assistant'))}>
+        <span className="ai-tool-icon" aria-hidden="true">🎙️</span>
+        <strong>Ask GlucoPal</strong>
+        <span className="small muted">Talk or type</span>
+      </button>
+    </div>
   );
 }
 
@@ -62,6 +89,12 @@ export default function Today() {
     syncDoseReminders().catch(() => {});
   }, []);
   useEffect(load, [load]);
+  // The assistant logged something: reload doses and the AI outlook.
+  useEffect(() => {
+    const again = () => { load(); setRefreshKey((k) => k + 1); };
+    window.addEventListener(REFRESH_EVENT, again);
+    return () => window.removeEventListener(REFRESH_EVENT, again);
+  }, [load]);
 
   // Predictions are extra: if the AI is unavailable, Today still works.
   useEffect(() => {
@@ -101,7 +134,9 @@ export default function Today() {
         )}
         <div className="progress" aria-hidden="true"><div style={{ width: `${doses?.length ? (100 * done) / doses.length : 0}%` }} /></div>
         <ReminderPrompt />
-        <InsightSlot prediction={prediction} insights={insights} />
+        <InsightSlot prediction={prediction} insights={insights} whyOpen={params.get('why') === '1'} />
+        <h2 className="section-title">AI tools</h2>
+        <AiTools />
         <MicroQuestion />
         <h2 className="section-title">Today's doses</h2>
         {error && <div className="alert" role="alert">{error.message}</div>}

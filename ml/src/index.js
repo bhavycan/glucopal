@@ -13,3 +13,7 @@ export { runPretrain } from './pretrain.js';
 export { virtualCohort } from './cohort.js';
 export { PILL } from './vision/constants.js';
 export { dayRows, kmeans, habitProfiles, HABIT_MIN_DAYS } from './habits.js';
+export { simulateTwin, summarizeCurve, coverageAt, fitTwin, twinMedicines, TWIN_PHYS, TWIN_LOW, TWIN_HIGH } from './twin.js';
+export { explainGlucose, explainMissed, applyScenario, whatIfModel, candidateActions, GLUCOSE_GROUPS, MISSED_GROUPS } from './explain.js';
+export { INTENTS, INTENT_LABELS, tokenize, intentCorpus, trainIntentModel, predictIntent, evaluateIntentModel, intentModel, extractEntities, understand, levenshtein, FOOD_CARBS } from './nlp/intent.js';
+export { glucoseMetrics, agpProfile, detectAnomalies, adherenceSummary, narrative } from './report.js';

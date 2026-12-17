@@ -12,3 +12,8 @@ eng.traineddata
 # local scratch from the Android build
 client/android/.gradle/
 dist-android/
+
+# papercraft film renders (rebuild with capture.py; the finished film is docs/video/GlucoPal-AI-film.mp4)
+docs/video/film/frames/
+# the finished film is 244 MB, over GitHub's 100 MB file limit: it is attached to the GitHub release instead
+docs/video/GlucoPal-AI-film.mp4

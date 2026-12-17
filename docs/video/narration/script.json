@@ -1,0 +1,12 @@
+[
+ ["intro", "Every day, people living with diabetes juggle tablets, insulin, meals and numbers. What if an app could learn your routine, and help before things go wrong? Meet GlucoPal."],
+ ["missed", "GlucoPal predicts which doses you might miss. It trains a logistic regression and a neural network, and keeps whichever scores the higher AUC, on data it has never seen."],
+ ["forecast", "It forecasts your glucose for the next six hours: low, in range, or high. A dense network competes with an LSTM that reads your recent readings as a sequence."],
+ ["personal", "After fourteen days, transfer learning fine-tunes the models on your own history. K-means clustering discovers the kinds of days when doses slip. And active learning asks one quick question, only when the model is unsure."],
+ ["vision", "Point your camera at a pill, and MobileNet, with a small classifier trained on your own photos, names the medicine. Snap your meal, and it recognises the food and estimates the carbs. Tesseract OCR even reads your prescription."],
+ ["voice", "Or just talk. Ask GlucoPal understands everyday sentences, with a Naive Bayes language model and entity extraction. Say: my sugar is one forty-two after lunch, and it's logged."],
+ ["xai", "Every prediction can answer the question: why? Explainable AI swaps each input for an average value, and measures how far the prediction moves."],
+ ["twin", "The digital twin simulates your body for the next six hours. What if I eat pizza, and skip my tablet? The AI coach searches for the smallest change that helps."],
+ ["report", "For your doctor, a printable report: time in range, estimated HbA1c, a glucose profile, and anomaly detection that flags unusual readings."],
+ ["outro", "And transparent safety rules always stand beside the models. Fourteen AI techniques. One gentle companion. GlucoPal. It learns your routine, so you can live your life."]
+]
